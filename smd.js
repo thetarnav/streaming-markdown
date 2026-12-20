@@ -1584,19 +1584,14 @@ export function default_add_token(data, type) {
     case TABLE:
         slot = document.createElement("table")
         break
-    case TABLE_ROW:
-        switch (parent.children.length) {
-        case 0:
-            parent = parent.appendChild(document.createElement("thead"))
-            break
-        case 1:
-            parent = parent.appendChild(document.createElement("tbody"))
-            break
-        default:
-            parent = parent.children[1]
-        }
+    case TABLE_ROW: {
+        const table = /** @type {HTMLTableElement} */ (parent)
+        parent = table.tHead
+            ? table.tBodies[0] ?? table.createTBody()
+            : table.createTHead()
         slot = document.createElement("tr")
         break
+    }
     case TABLE_CELL:
         slot = document.createElement(parent.parentElement?.tagName === "THEAD" ? "th" : "td")
         break
